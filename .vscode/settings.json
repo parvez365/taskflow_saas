@@ -1,5 +1,8 @@
 {
-    "cSpell.words": [
-        "taskflow"
-    ]
+	"cSpell.words": ["taskflow"],
+	"editor.defaultFormatter": "biomejs.biome",
+	"editor.formatOnSave": true,
+	"editor.codeActionsOnSave": {
+		"source.organizeImports.biome": "explicit"
+	}
 }
