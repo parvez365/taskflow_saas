@@ -1,9 +1,9 @@
 import "dotenv/config"
 
 const DATABASE_URL = process.env.DATABASE_URL
-	if (!DATABASE_URL) {
-		throw new Error("DATABASE_URL is missing in .env")
-	}
+if (!DATABASE_URL) {
+	throw new Error("DATABASE_URL is missing in .env")
+}
 
 export const env = {
 	DATABASE_URL,
