@@ -10,5 +10,5 @@ export const usersTable = pgTable("users", {
 	// createdAt: timestamp("created_at", {withTimezone: true}).notNull().defaultNow()
 })
 
-export type User = typeof usersTable.$inferSelect
-export type NewUser = typeof usersTable.$inferInsert
+// export type User = typeof usersTable.$inferSelect
+// export type NewUser = typeof usersTable.$inferInsert

@@ -1,5 +1,5 @@
-import type { Request, Response } from "express"
 import * as userService from "./user.service"
+import type { Request, Response } from "express"
 
 export const createUser = async (req: Request, res: Response) => {
 	const result = await userService.createUser(req.body)
@@ -28,7 +28,7 @@ export const getAllUsers = async (_req: Request, res: Response) => {
 }
 
 export const getUserById = async (req: Request, res: Response) => {
-	const user = await userService.getSingleUser(Number(req.params.id))
+	const user = await userService.getUserById(Number(req.params.id))
 	if (!user) {
 		res.status(404).json({
 			success: false,

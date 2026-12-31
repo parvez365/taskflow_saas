@@ -1,13 +1,17 @@
 import { eq } from "drizzle-orm"
 import { db } from "../../db/index"
-import { type NewUser, usersTable } from "../../db/schema/users"
+import { usersTable } from "../../db/schema/users"
+import { CreateUserInputType, UpdateUserInputType } from "./user.validation"
 
 export const findAll = () => {
 	return db.select().from(usersTable)
 }
 
 export const findById = async (id: number) => {
-	const [user] = await db.select().from(usersTable).where(eq(usersTable.id, id))
+	const [user] = await db
+		.select()
+		.from(usersTable)
+		.where(eq(usersTable.id, id))
 	return user
 }
 
@@ -19,13 +23,16 @@ export const findByEmail = async (email: string) => {
 	return user
 }
 
-export const create = async (data: NewUser) => {
-	const [user] = await db.insert(usersTable).values(data).returning()
+export const create = async (data: CreateUserInputType) => {
+	const [user] = await db
+		.insert(usersTable)
+		.values(data)
+		.returning()
 	if (!user) throw new Error("Failed to create user")
 	return user
 }
 
-export const update = async (id: number, data: Partial<NewUser>) => {
+export const update = async (id: number, data: UpdateUserInputType) => {
 	const [user] = await db
 		.update(usersTable)
 		.set(data)
